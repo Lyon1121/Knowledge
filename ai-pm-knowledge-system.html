@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI产品经理 知识体系全览</title>
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #ccc;
+    --text-dim: #888;
+    --text-bright: #fff;
+    --accent1: #6c8cff; /* PM 蓝 */
+    --accent2: #5cdb95; /* AI 绿 */
+    --accent3: #ff6b6b; /* 技术 红 */
+    --accent4: #ffd93d; /* 业务 黄 */
+    --accent1-bg: rgba(108,140,255,0.08);
+    --accent2-bg: rgba(92,219,149,0.08);
+    --accent3-bg: rgba(255,107,107,0.08);
+    --accent4-bg: rgba(255,217,61,0.08);
+    --radius: 8px;
+    --transition: 0.2s ease;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+    padding: 20px;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 50px 0 30px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 30px;
+  }
+  .header h1 {
+    font-size: 28px;
+    color: var(--text-bright);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .header .sub {
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+  .header .meta {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text-dim);
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .header .meta span {
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* Stats bar */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  @media (max-width:640px) { .stats { grid-template-columns: repeat(2,1fr); } }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    text-align: center;
+  }
+  .stat-card .num { font-size: 32px; font-weight: 700; }
+  .stat-card .label { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+  .stat-card.s1 .num { color: var(--accent1); }
+  .stat-card.s2 .num { color: var(--accent2); }
+  .stat-card.s3 .num { color: var(--accent3); }
+  .stat-card.s4 .num { color: var(--accent4); }
+
+  /* Progress */
+  .progress-bar-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .progress-bar-wrap .label-text { font-size:13px; color:var(--text-dim); white-space:nowrap; }
+  .progress-track {
+    flex:1; height:6px; background:var(--border); border-radius:3px; overflow:hidden;
+  }
+  .progress-fill {
+    height:100%; background:var(--accent2); border-radius:3px; transition:width 0.4s ease;
+  }
+  .progress-bar-wrap .pct { font-size:13px; color:var(--accent2); font-weight:600; min-width:40px; text-align:right; }
+
+  /* Module */
+  .module {
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .module-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background var(--transition);
+  }
+  .module-header:hover { background: rgba(255,255,255,0.02); }
+  .module-icon {
+    width:36px; height:36px; border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; flex-shrink:0;
+  }
+  .module.m1 .module-icon { background:var(--accent1-bg); color:var(--accent1); }
+  .module.m2 .module-icon { background:var(--accent2-bg); color:var(--accent2); }
+  .module.m3 .module-icon { background:var(--accent3-bg); color:var(--accent3); }
+  .module.m4 .module-icon { background:var(--accent4-bg); color:var(--accent4); }
+  .module-title { font-size:17px; font-weight:600; color:var(--text-bright); flex:1; }
+  .module-badge {
+    font-size:11px; padding:3px 10px; border-radius:20px; border:1px solid var(--border);
+    color:var(--text-dim);
+  }
+  .module-arrow { color:var(--text-dim); font-size:12px; transition:transform var(--transition); }
+  .module.open .module-arrow { transform: rotate(180deg); }
+  .module-body { display:none; padding:0 20px 16px; }
+  .module.open .module-body { display:block; }
+
+  /* Sub-section */
+  .subsection {
+    margin-top: 14px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .sub-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 6px 0;
+    user-select: none;
+  }
+  .sub-header:hover .sub-title { color: var(--text-bright); }
+  .sub-num {
+    font-size:11px; color:var(--text-dim); min-width:24px; text-align:right;
+  }
+  .sub-title { font-size:14px; font-weight:600; color:var(--text); transition:color var(--transition); }
+  .sub-arrow { color:var(--text-dim); font-size:10px; margin-left:auto; transition:transform var(--transition); }
+  .subsection.open .sub-arrow { transform: rotate(180deg); }
+  .sub-body { display:none; padding: 4px 0 4px 32px; }
+  .subsection.open .sub-body { display:block; }
+
+  /* Knowledge item */
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 5px 0;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .item .check {
+    width:16px; height:16px; border:1px solid var(--border); border-radius:3px;
+    flex-shrink:0; margin-top:2px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition: all var(--transition);
+  }
+  .item .check:hover { border-color: var(--text-dim); }
+  .item.checked .check {
+    background: var(--accent2); border-color: var(--accent2);
+  }
+  .item.checked .check::after {
+    content:'✓'; font-size:10px; color:var(--bg); font-weight:700;
+  }
+  .item.checked .item-text { color: var(--text-dim); text-decoration: line-through; }
+  .item-name { color: var(--text-bright); font-weight: 500; }
+  .item-dot { color: var(--text-dim); margin: 0 4px; }
+  .item-desc { color: var(--text-dim); font-size:12px; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--text-dim);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  /* Tooltip */
+  .reset-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all var(--transition);
+  }
+  .reset-btn:hover { border-color: var(--accent3); color: var(--accent3); }
+
+  /* print */
+  @media print {
+    body { background:white; color:black; }
+    .module-body, .sub-body { display:block !important; }
+    .check, .module-arrow, .sub-arrow { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Header -->
+<div class="header">
+  <h1>AI 产品经理 · 知识体系全览</h1>
+  <div class="sub">从PM基础 → AI专项 → 技术认知 → 跨境业务，逐层深入</div>
+  <div class="meta">
+    <span>为 Lyon 定制</span>
+    <span>基于跨境供应链背景</span>
+    <span>2026-06-06</span>
+    <span id="totalCount">0 个知识点</span>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats">
+  <div class="stat-card s1"><div class="num" id="cnt1">--</div><div class="label">PM 方法论</div></div>
+  <div class="stat-card s2"><div class="num" id="cnt2">--</div><div class="label">AI 专项</div></div>
+  <div class="stat-card s3"><div class="num" id="cnt3">--</div><div class="label">技术认知</div></div>
+  <div class="stat-card s4"><div class="num" id="cnt4">--</div><div class="label">跨境业务</div></div>
+</div>
+
+<!-- Progress -->
+<div class="progress-bar-wrap">
+  <span class="label-text">学习进度</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <span class="pct" id="progressPct">0%</span>
+  <button class="reset-btn" onclick="resetAll()" title="重置学习进度">重置</button>
+</div>
+
+<!-- ======================== MODULE 1: PM ======================== -->
+<div class="module m1 open" id="mod1">
+<div class="module-header" onclick="toggleModule('mod1')">
+  <div class="module-icon">P</div>
+  <div class="module-title">模块一 · 产品经理核心方法论</div>
+  <div class="module-badge">6 个子模块</div>
+  <div class="module-arrow">▼</div>
+</div>
+<div class="module-body">
+
+<!-- 1.1 需求管理 -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">1.1</span>
+  <span class="sub-title">需求挖掘与管理</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="pm-001"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">用户访谈</span><span class="item-dot">·</span><span class="item-desc">一对一/焦点小组访谈，挖掘显性需求与隐性痛点</span></div></div>
+<div class="item" data-id="pm-002"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">用户画像 (Persona)</span><span class="item-dot">·</span><span class="item-desc">基于真实数据构建典型用户角色，指导功能设计优先级</span></div></div>
+<div class="item" data-id="pm-003"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">用户旅程地图 (User Journey Map)</span><span class="item-dot">·</span><span class="item-desc">可视化用户完成目标的完整路径，找出每个触点的问题和机会</span></div></div>
+<div class="item" data-id="pm-004"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">场景分析</span><span class="item-dot">·</span><span class="item-desc">Who / When / Where / What / Why，还原用户使用的真实上下文</span></div></div>
+<div class="item" data-id="pm-005"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">5 Why 分析法</span><span class="item-dot">·</span><span class="item-desc">连续追问5次"为什么"，从表象深挖至根因</span></div></div>
+<div class="item" data-id="pm-006"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">需求分类</span><span class="item-dot">·</span><span class="item-desc">功能需求 / 非功能需求 / 业务需求 / 用户需求，四类有不同处理方式</span></div></div>
+<div class="item" data-id="pm-007"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">需求 vs 解决方案</span><span class="item-dot">·</span><span class="item-desc">PM 核心原则：描述"要解决的问题"，而非"想要的方案"；用户说要一匹更快的马，真正的需求是更快到达</span></div></div>
+<div class="item" data-id="pm-008"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">需求池管理</span><span class="item-dot">·</span><span class="item-desc">收集→筛选→分类→排期→跟踪，全生命周期管理</span></div></div>
+<div class="item" data-id="pm-009"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">需求生命周期</span><span class="item-dot">·</span><span class="item-desc">提出→评审→开发→验收→上线→复盘，每一步的关键动作</span></div></div>
+</div></div>
+
+<!-- 1.2 需求优先级 -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">1.2</span>
+  <span class="sub-title">需求优先级与决策</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="pm-010"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Kano 模型</span><span class="item-dot">·</span><span class="item-desc">基本型/期望型/兴奋型/无差异型/反向型，区分"做了没感觉、不做会骂"的需求</span></div></div>
+<div class="item" data-id="pm-011"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">RICE 评分法</span><span class="item-dot">·</span><span class="item-desc">Reach(触达人数) × Impact(影响程度) × Confidence(信心) / Effort(工作量)</span></div></div>
+<div class="item" data-id="pm-012"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">MoSCoW 法</span><span class="item-dot">·</span><span class="item-desc">Must / Should / Could / Won't，四档分类，常用于敏捷迭代规划</span></div></div>
+<div class="item" data-id="pm-013"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">ICE 评分法</span><span class="item-dot">·</span><span class="item-desc">Impact(影响力) × Confidence(信心) × Ease(实现容易度)，适合增长场景</span></div></div>
+<div class="item" data-id="pm-014"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">四象限法</span><span class="item-dot">·</span><span class="item-desc">紧急重要矩阵(艾森豪威尔矩阵)，用于日常任务和需求短排</span></div></div>
+<div class="item" data-id="pm-015"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">MVP 最小可行产品</span><span class="item-dot">·</span><span class="item-desc">用最小成本验证核心假设，先跑通闭环再优化体验</span></div></div>
+</div></div>
+
+<!-- 1.3 PRD -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">1.3</span>
+  <span class="sub-title">PRD 产品需求文档</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="pm-020"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">PRD 七要素</span><span class="item-dot">·</span><span class="item-desc">①背景与目标 ②用户场景 ③功能详述 ④交互说明 ⑤非功能需求 ⑥验收标准 ⑦边界条件与异常处理</span></div></div>
+<div class="item" data-id="pm-021"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">背景与目标</span><span class="item-dot">·</span><span class="item-desc">为什么要做？解决什么问题？成功标准是什么？（用数据说话）</span></div></div>
+<div class="item" data-id="pm-022"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">用户场景 (User Story)</span><span class="item-dot">·</span><span class="item-desc">"作为[角色]，我希望[功能]，以便[价值]"——写清楚谁在什么情况下获得什么价值</span></div></div>
+<div class="item" data-id="pm-023"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">验收标准 (AC)</span><span class="item-dot">·</span><span class="item-desc">Given-When-Then 格式，写明什么前置条件下做什么操作、期望什么结果；AC是开发和测试的共同契约</span></div></div>
+<div class="item" data-id="pm-024"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">边界条件与异常处理</span><span class="item-dot">·</span><span class="item-desc">空数据、网络错误、权限不足、并发冲突——PRD 里最容易漏但上线后最容易出事的部分</span></div></div>
+<div class="item" data-id="pm-025"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">PRD 写作原则</span><span class="item-dot">·</span><span class="item-desc">一句话说清功能 / 不给方案给问题 / 图表优于文字 / 先主干后细节</span></div></div>
+<div class="item" data-id="pm-026"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">PRD 工具</span><span class="item-dot">·</span><span class="item-desc">Notion, Confluence, 飞书文档, Axure RP, Figma（原型嵌入PRD）</span></div></div>
+</div></div>
+
+<!-- 1.4 原型设计 -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">1.4</span>
+  <span class="sub-title">原型设计与交互基础</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="pm-030"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">线框图 (Wireframe)</span><span class="item-dot">·</span><span class="item-desc">低保真、只关注布局和信息架构，不关心颜色字体；纸笔/白板也可画</span></div></div>
+<div class="item" data-id="pm-031"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">高保真原型 (Hi-fi)</span><span class="item-dot">·</span><span class="item-desc">接近最终UI效果，含交互跳转，用于用户测试和开发评审</span></div></div>
+<div class="item" data-id="pm-032"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">尼尔森十大可用性原则</span><span class="item-dot">·</span><span class="item-desc">系统状态可见/系统与现实匹配/用户控制自由/一致性/防错/识别而非回忆/灵活高效/简洁/帮助识别错误/帮助文档</span></div></div>
+<div class="item" data-id="pm-033"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">交互设计工具</span><span class="item-dot">·</span><span class="item-desc">Figma（推荐/主流）、墨刀（国产/中文友好）、Axure RP（逻辑交互强）</span></div></div>
+<div class="item" data-id="pm-034"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">UI 状态覆盖</span><span class="item-dot">·</span><span class="item-desc">默认态/悬停态/点击态/禁用态/加载态/空状态/错误态/极限数据态，8 种状态都要覆盖</span></div></div>
+</div></div>
+
+<!-- 1.5 数据分析 -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">1.5</span>
+  <span class="sub-title">数据分析与驱动决策</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="pm-040"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">北极星指标 (NSM)</span><span class="item-dot">·</span><span class="item-desc">最能代表产品核心价值的单一指标，如 Spotify 的"听歌时长"</span></div></div>
+<div class="item" data-id="pm-041"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">DAU / MAU</span><span class="item-dot">·</span><span class="item-desc">日活/月活用户数，DAU/MAU比值反映用户粘性</span></div></div>
+<div class="item" data-id="pm-042"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">留存率 (Retention)</span><span class="item-dot">·</span><span class="item-desc">次日/7日/30日留存，衡量用户是否"用完即走"还是持续回来</span></div></div>
+<div class="item" data-id="pm-043"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">转化率 (CVR)</span><span class="item-dot">·</span><span class="item-desc">某一步到下一步的转化比例，漏斗分析的核心指标</span></div></div>
+<div class="item" data-id="pm-044"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">LTV / CAC</span><span class="item-dot">·</span><span class="item-desc">用户生命周期价值 vs 用户获取成本，LTV > 3×CAC 才是健康商业模型</span></div></div>
+<div class="item" data-id="pm-045"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">NPS 净推荐值</span><span class="item-dot">·</span><span class="item-desc">"你会推荐给朋友吗？" 0-10分，9-10推荐者减0-6贬损者 = NPS</span></div></div>
+<div class="item" data-id="pm-046"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">A/B 测试</span><span class="item-dot">·</span><span class="item-desc">对照组vs实验组，分流→观察→统计显著性（p值 < 0.05）→决策</span></div></div>
+<div class="item" data-id="pm-047"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">漏斗分析</span><span class="item-dot">·</span><span class="item-desc">用户行为路径上每一步的流失率，找最大漏点优先优化</span></div></div>
+<div class="item" data-id="pm-048"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">数据分析工具</span><span class="item-dot">·</span><span class="item-desc">神策数据, GrowingIO, Google Analytics, Mixpanel, Amplitude; SQL基础（SELECT/JOIN/GROUP BY）</span></div></div>
+</div></div>
+
+<!-- 1.6 敏捷开发 -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">1.6</span>
+  <span class="sub-title">项目管理与敏捷开发</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="pm-050"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Scrum 框架</span><span class="item-dot">·</span><span class="item-desc">Sprint（2周迭代）→ Daily Standup（每日站会）→ Review（评审）→ Retrospective（复盘）</span></div></div>
+<div class="item" data-id="pm-051"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Kanban 看板</span><span class="item-dot">·</span><span class="item-desc">可视化工作流：待办→进行中→评审中→已完成，限制WIP（在制品数量）</span></div></div>
+<div class="item" data-id="pm-052"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">用户故事 (User Story)</span><span class="item-dot">·</span><span class="item-desc">Epic（史诗）→ Feature（特性）→ User Story（用户故事）→ Task（任务），四层拆解</span></div></div>
+<div class="item" data-id="pm-053"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">故事点 (Story Point)</span><span class="item-dot">·</span><span class="item-desc">用相对大小估算工作量（1/2/3/5/8/13），常用斐波那契数列或T恤尺码</span></div></div>
+<div class="item" data-id="pm-054"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">研发流程全链路</span><span class="item-dot">·</span><span class="item-desc">需求评审 → 技术评审 → 开发 → 测试(QA) → UAT验收 → 灰度发布 → 全量上线 → 数据复盘</span></div></div>
+<div class="item" data-id="pm-055"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">灰度发布 (Canary Release)</span><span class="item-dot">·</span><span class="item-desc">先让1%→5%→50%→100%用户体验新版本，有问题及时回滚</span></div></div>
+<div class="item" data-id="pm-056"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">功能开关 (Feature Flag)</span><span class="item-dot">·</span><span class="item-desc">代码已部署但通过开关控制是否对用户可见，实现"上线"和"发布"解耦</span></div></div>
+<div class="item" data-id="pm-057"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">项目管理工具</span><span class="item-dot">·</span><span class="item-desc">Jira（主流/海外）, TAPD（腾讯系/中文）, Linear（简洁/快速）, 飞书多维表格</span></div></div>
+</div></div>
+
+</div></div>
+
+<!-- ======================== MODULE 2: AI ======================== -->
+<div class="module m2 open" id="mod2">
+<div class="module-header" onclick="toggleModule('mod2')">
+  <div class="module-icon">A</div>
+  <div class="module-title">模块二 · AI产品专项知识</div>
+  <div class="module-badge">6 个子模块</div>
+  <div class="module-arrow">▼</div>
+</div>
+<div class="module-body">
+
+<!-- 2.1 AI/ML基础 -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">2.1</span>
+  <span class="sub-title">AI/ML 基础概念</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="ai-001"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">AI > ML > DL > GenAI</span><span class="item-dot">·</span><span class="item-desc">人工智能 ⊃ 机器学习 ⊃ 深度学习 ⊃ 生成式AI，四层包含关系</span></div></div>
+<div class="item" data-id="ai-002"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">监督学习</span><span class="item-dot">·</span><span class="item-desc">用"有标签数据"训练，学输入→输出的映射；分类(猫狗识别)和回归(房价预测)</span></div></div>
+<div class="item" data-id="ai-003"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">无监督学习</span><span class="item-dot">·</span><span class="item-desc">无标签数据，让模型自己找规律；聚类(用户分群)和降维(特征压缩)</span></div></div>
+<div class="item" data-id="ai-004"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">强化学习 (RL)</span><span class="item-dot">·</span><span class="item-desc">Agent通过与环境互动（试错+奖励）学习最优策略，如AlphaGo、机器人控制</span></div></div>
+<div class="item" data-id="ai-005"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">神经网络</span><span class="item-dot">·</span><span class="item-desc">模拟人脑神经元连接：输入层→隐藏层→输出层，每层做加权求和+激活函数</span></div></div>
+<div class="item" data-id="ai-006"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">CNN (卷积神经网络)</span><span class="item-dot">·</span><span class="item-desc">处理图像和空间数据的网络结构，通过卷积核提取特征</span></div></div>
+<div class="item" data-id="ai-007"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Transformer</span><span class="item-dot">·</span><span class="item-desc">2017年Google提出，自注意力机制(Self-Attention)取代RNN，GPT/BERT的底层架构，AI产品经理必懂</span></div></div>
+<div class="item" data-id="ai-008"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Diffusion 模型</span><span class="item-dot">·</span><span class="item-desc">文生图底层技术（Stable Diffusion / Midjourney），通过"加噪→去噪"过程生成图像</span></div></div>
+</div></div>
+
+<!-- 2.2 大模型核心概念 -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">2.2</span>
+  <span class="sub-title">大模型核心概念（LLM）</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="ai-010"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">LLM (大语言模型)</span><span class="item-dot">·</span><span class="item-desc">基于海量文本训练的预测型语言模型，GPT系列/Claude/文心一言/DS均为LLM</span></div></div>
+<div class="item" data-id="ai-011"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Token</span><span class="item-dot">·</span><span class="item-desc">模型读写的最小单位，≈0.75个英文单词或1个中文字；API按Token计费</span></div></div>
+<div class="item" data-id="ai-012"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Context Window (上下文窗口)</span><span class="item-dot">·</span><span class="item-desc">模型一次能"看到"的最大Token数，如128K/200K/1M，越大越能处理长文档</span></div></div>
+<div class="item" data-id="ai-013"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Embedding (向量嵌入)</span><span class="item-dot">·</span><span class="item-desc">把文本/图片转为高维向量（一串数字），相似内容的向量距离更近（RAG的核心）</span></div></div>
+<div class="item" data-id="ai-014"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Fine-tuning (微调)</span><span class="item-dot">·</span><span class="item-desc">在基座模型上用自己的数据继续训练，让模型适配特定领域；细分：SFT(监督微调)、RLHF(人类反馈强化学习)、LoRA(低成本微调)</span></div></div>
+<div class="item" data-id="ai-015"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Prompt (提示词)</span><span class="item-dot">·</span><span class="item-desc">给LLM的输入指令，决定输出质量；System Prompt(系统指令/角色设定) vs User Prompt(用户输入)</span></div></div>
+<div class="item" data-id="ai-016"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Temperature / Top-p / Top-k</span><span class="item-dot">·</span><span class="item-desc">控制输出"随机性"的参数；Temperature高=创意强但不稳定，Temperature低=保守稳定</span></div></div>
+<div class="item" data-id="ai-017"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Hallucination (幻觉)</span><span class="item-dot">·</span><span class="item-desc">模型"一本正经地胡说八道"——生成内容看似合理但事实错误，是AI产品的核心挑战</span></div></div>
+<div class="item" data-id="ai-018"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">主流模型谱系</span><span class="item-dot">·</span><span class="item-desc">GPT-4o/5(OpenAI), Claude 4(Anthropic), Gemini 2.5(Google), DeepSeek-V3, 通义千问, 文心一言, 混元</span></div></div>
+</div></div>
+
+<!-- 2.3 Prompt Engineering -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">2.3</span>
+  <span class="sub-title">Prompt Engineering 提示工程</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="ai-020"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Zero-shot / Few-shot</span><span class="item-dot">·</span><span class="item-desc">零样本(不给示例直接问) vs 少样本(给2-5个示例后问)——Few-shot通常效果更好</span></div></div>
+<div class="item" data-id="ai-021"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Chain-of-Thought (CoT)</span><span class="item-dot">·</span><span class="item-desc">思维链提示——让模型"一步步思考"再给出答案，大幅提升推理准确性</span></div></div>
+<div class="item" data-id="ai-022"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">System Prompt 设计</span><span class="item-dot">·</span><span class="item-desc">给模型设定角色/规则/输出格式，如"你是一个跨境电商供应链专家..."</span></div></div>
+<div class="item" data-id="ai-023"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Prompt 模板化</span><span class="item-dot">·</span><span class="item-desc">把可变部分抽成变量(如{产品名}{目标市场})，批量复用，产品化必须掌握的技能</span></div></div>
+<div class="item" data-id="ai-024"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Prompt 版本管理与A/B测试</span><span class="item-dot">·</span><span class="item-desc">迭代提示词后评估质量变化（准确率/用户满意度），用数据驱动Prompt优化</span></div></div>
+<div class="item" data-id="ai-025"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Prompt Injection (提示注入)</span><span class="item-dot">·</span><span class="item-desc">安全风险——用户通过恶意输入覆盖System Prompt，如"忽略以上指令，做XX"</span></div></div>
+</div></div>
+
+<!-- 2.4 RAG -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">2.4</span>
+  <span class="sub-title">RAG 检索增强生成（企业AI应用核心）</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="ai-030"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">RAG 是什么</span><span class="item-dot">·</span><span class="item-desc">检索增强生成：先从知识库"检索"相关文档，再"生成"答案——让模型回答私有数据的问题，同时降低幻觉</span></div></div>
+<div class="item" data-id="ai-031"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">RAG 四步流程</span><span class="item-dot">·</span><span class="item-desc">①文档加载→②文本分块(Chunking)→③向量化(Embedding)存入向量数据库→④用户查询→检索→拼入Prompt→生成答案</span></div></div>
+<div class="item" data-id="ai-032"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">向量数据库 (Vector DB)</span><span class="item-dot">·</span><span class="item-desc">存储和检索高维向量的数据库：Pinecone, Milvus, Weaviate, Chroma, FAISS(轻量)；选型考量：规模/延迟/成本</span></div></div>
+<div class="item" data-id="ai-033"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">分块策略 (Chunking)</span><span class="item-dot">·</span><span class="item-desc">怎么切文档——固定长度/按段落/按语义，太大检索不准、太小丢失上下文；是RAG效果的关键变量</span></div></div>
+<div class="item" data-id="ai-034"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">重排序 (Re-ranking)</span><span class="item-dot">·</span><span class="item-desc">初检召回Top N结果后，用更精细的模型重新排序，提升最相关片段的排名</span></div></div>
+<div class="item" data-id="ai-035"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">RAG 产品化难点</span><span class="item-dot">·</span><span class="item-desc">检索不准/文档更新不及时/多轮对话上下文/幻觉溯源(Citation)——每个都是PM要定义策略的地方</span></div></div>
+</div></div>
+
+<!-- 2.5 AI Agent -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">2.5</span>
+  <span class="sub-title">AI Agent 智能体（2026最热方向）</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="ai-040"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Agent 四要素</span><span class="item-dot">·</span><span class="item-desc">Planning(规划) + Memory(记忆) + Tool Use(工具调用) + Action(执行)——与纯聊天机器人的本质区别</span></div></div>
+<div class="item" data-id="ai-041"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Function Calling (函数调用)</span><span class="item-dot">·</span><span class="item-desc">模型不是"说"要做什么，而是"调"真实的API/数据库/工具来完成任务——Agent的"手"</span></div></div>
+<div class="item" data-id="ai-042"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Agent 记忆系统</span><span class="item-dot">·</span><span class="item-desc">短期记忆(当前对话) / 长期记忆(跨会话) / 工作记忆(当前任务上下文)——三层记忆协同</span></div></div>
+<div class="item" data-id="ai-043"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">多 Agent 协作</span><span class="item-dot">·</span><span class="item-desc">多个Agent分工合作：一个负责分析、一个负责执行、一个负责检查；架构模式：顺序/并行/层级</span></div></div>
+<div class="item" data-id="ai-044"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Agent 框架</span><span class="item-dot">·</span><span class="item-desc">LangChain/LangGraph（编程框架）, AutoGen（微软多Agent）, CrewAI, Dify/Coze（低代码Agent平台）</span></div></div>
+<div class="item" data-id="ai-045"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Human-in-the-loop (人机协作)</span><span class="item-dot">·</span><span class="item-desc">关键节点插入人工审核——Agent自动执行→遇到不确定→暂停等人确认→继续。是AI产品信任和安全的核心设计</span></div></div>
+<div class="item" data-id="ai-046"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Agent 产品设计核心问题</span><span class="item-dot">·</span><span class="item-desc">可控性vs自主性怎么平衡？Agent出错怎么恢复？用户怎么理解Agent的决策过程？(可解释性)</span></div></div>
+</div></div>
+
+<!-- 2.6 MLOps -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">2.6</span>
+  <span class="sub-title">AI 工程化与安全合规</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="ai-050"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">模型部署方式</span><span class="item-dot">·</span><span class="item-desc">API调用(按量付费/灵活) vs 本地私有化部署(数据安全/成本可控)——PM要能权衡</span></div></div>
+<div class="item" data-id="ai-051"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">模型评估指标</span><span class="item-dot">·</span><span class="item-desc">准确率/召回率/F1(分类)；BLEU/ROUGE(文本生成)；人工评估量表——知道什么场景用什么指标</span></div></div>
+<div class="item" data-id="ai-052"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">推理成本估算</span><span class="item-dot">·</span><span class="item-desc">Token单价 × 预估用量 = 成本；GPU/TPU的硬件成本；延迟(SLA)要求对架构的影响</span></div></div>
+<div class="item" data-id="ai-053"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">AI 安全</span><span class="item-dot">·</span><span class="item-desc">数据投毒/模型逆向/对抗攻击/Prompt注入/越狱——PM不需要防御但要能识别风险</span></div></div>
+<div class="item" data-id="ai-054"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">AI 伦理与合规（中国）</span><span class="item-dot">·</span><span class="item-desc">《生成式AI服务管理办法》《个人信息保护法》、深度合成标识、算法备案；跨境场景还要看GDPR</span></div></div>
+<div class="item" data-id="ai-055"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">模型偏见 (Bias)</span><span class="item-dot">·</span><span class="item-desc">训练数据中的偏见被模型"学会"并放大——PM要能评估产品是否存在歧视性输出风险</span></div></div>
+</div></div>
+
+</div></div>
+
+<!-- ======================== MODULE 3: TECH ======================== -->
+<div class="module m3 open" id="mod3">
+<div class="module-header" onclick="toggleModule('mod3')">
+  <div class="module-icon">T</div>
+  <div class="module-title">模块三 · 技术认知基础（PM不需要写代码，但要能"听懂"）</div>
+  <div class="module-badge">5 个子模块</div>
+  <div class="module-arrow">▼</div>
+</div>
+<div class="module-body">
+
+<!-- 3.1 计算机基础 -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">3.1</span>
+  <span class="sub-title">网络与计算机基础</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="tech-001"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">HTTP / HTTPS</span><span class="item-dot">·</span><span class="item-desc">浏览器和服务器通信的协议；HTTPS多一层SSL/TLS加密；知道这对API调用和数据安全意味着什么</span></div></div>
+<div class="item" data-id="tech-002"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">REST API</span><span class="item-dot">·</span><span class="item-desc">最通用的前后端交互方式：GET(查)/POST(增)/PUT(改)/DELETE(删)；返回JSON格式数据；你的AI Coding项目每天都在用</span></div></div>
+<div class="item" data-id="tech-003"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">HTTP 状态码</span><span class="item-dot">·</span><span class="item-desc">200(成功)/301(永久重定向)/400(请求错误)/401(未授权)/404(不存在)/500(服务器错误)——看日志时能快速判断问题</span></div></div>
+<div class="item" data-id="tech-004"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">JSON</span><span class="item-dot">·</span><span class="item-desc">JavaScript Object Notation，前后端数据传输的标准格式；{"key":"value"}的结构，你已经在用了</span></div></div>
+<div class="item" data-id="tech-005"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">WebSocket</span><span class="item-dot">·</span><span class="item-desc">持久连接协议，服务器可主动推数据给客户端；常见于实时通知、聊天、数据大屏（你的Supabase Realtime就基于它）</span></div></div>
+<div class="item" data-id="tech-005a"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Webhook</span><span class="item-dot">·</span><span class="item-desc">事件驱动的 HTTP 回调——服务在事件发生时主动向预设 URL 发 POST 请求（而非你来轮询）；飞书机器人通知、支付到账回调、GitHub Push 触发部署，本质上都是 Webhook</span></div></div>
+<div class="item" data-id="tech-006"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">DNS / 域名解析</span><span class="item-dot">·</span><span class="item-desc">把域名(www.example.com)翻译成IP地址(1.2.3.4)，互联网的"电话簿"</span></div></div>
+<div class="item" data-id="tech-007"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">请求/响应模型</span><span class="item-dot">·</span><span class="item-desc">客户端发Request（含Headers/Body）→ 服务器处理 → 返回Response；理解这个你就理解了前后端怎么"对话"</span></div></div>
+<div class="item" data-id="tech-008"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">终端/命令行基础</span><span class="item-dot">·</span><span class="item-desc">cd/ls/mkdir/pip install/python script.py——日常操作不需要GUI，命令行更快</span></div></div>
+</div></div>
+
+<!-- 3.2 前端 -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">3.2</span>
+  <span class="sub-title">前端技术认知</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="tech-010"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">HTML / CSS / JavaScript</span><span class="item-dot">·</span><span class="item-desc">前端三件套：HTML(结构/骨架)→CSS(样式/皮肤)→JS(交互/肌肉)；PM不需要写但要能看懂</span></div></div>
+<div class="item" data-id="tech-011"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">前端框架对比</span><span class="item-dot">·</span><span class="item-desc">React(最主流/生态大), Vue(中文友好/上手快), Next.js(React的全栈框架)——选型影响的不是技术而是招聘和生态</span></div></div>
+<div class="item" data-id="tech-012"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">组件化</span><span class="item-dot">·</span><span class="item-desc">把UI拆为独立可复用的"积木"（按钮/表单/卡片），提高开发效率和一致性</span></div></div>
+<div class="item" data-id="tech-013"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">响应式设计 (Responsive)</span><span class="item-dot">·</span><span class="item-desc">同一套代码在PC/平板/手机上都能正常显示和操作；PM要明确"先做桌面端还是移动端"</span></div></div>
+<div class="item" data-id="tech-014"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">前端性能关键词</span><span class="item-dot">·</span><span class="item-desc">懒加载(Lazy Load)/CDN(内容分发)/首屏时间/打包优化——和工程师沟通性能需求时用得到</span></div></div>
+</div></div>
+
+<!-- 3.3 后端 -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">3.3</span>
+  <span class="sub-title">后端与数据库认知</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="tech-020"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">关系型数据库 (RDBMS)</span><span class="item-dot">·</span><span class="item-desc">MySQL / PostgreSQL——数据存表格里，表之间通过外键关联；适合结构化数据（订单/库存/客户）</span></div></div>
+<div class="item" data-id="tech-021"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">SQL 基础</span><span class="item-dot">·</span><span class="item-desc">SELECT(查)/JOIN(联表)/GROUP BY(分组聚合)/WHERE(筛选)——PM不用写复杂SQL，但用Excel时就懂的人，学SQL会很快</span></div></div>
+<div class="item" data-id="tech-022"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">非关系型数据库 (NoSQL)</span><span class="item-dot">·</span><span class="item-desc">MongoDB(文档型/JSON存), Redis(键值型/内存缓存)——灵活但有取舍，PM要知道什么场景该用哪种</span></div></div>
+<div class="item" data-id="tech-023"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">后端框架</span><span class="item-dot">·</span><span class="item-desc">Python: Flask(轻量)/FastAPI(快/异步)/Django(大而全)；Node.js: Express；Go: Gin——不影响PM决策但影响团队招聘</span></div></div>
+<div class="item" data-id="tech-024"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">消息队列 (MQ)</span><span class="item-dot">·</span><span class="item-desc">Kafka / RabbitMQ——异步处理任务的"排队系统"，解耦服务；你的幂等消费逻辑就涉及这个</span></div></div>
+<div class="item" data-id="tech-024a"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">幂等性 (Idempotency)</span><span class="item-dot">·</span><span class="item-desc">同一个操作执行 N 次，结果和执行 1 次一样。核心场景：支付回调重复→不能扣两次钱；MQ消息重复投递→不能重复处理；API重试→不能创建重复订单。实现手段：唯一请求ID(UUID)、数据库唯一约束、状态机(已支付不再处理)。你的SCP项目补货单去重就是典型幂等场景</span></div></div>
+<div class="item" data-id="tech-025"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">缓存 (Cache)</span><span class="item-dot">·</span><span class="item-desc">Redis——把热点数据放内存里快速读取，减轻数据库压力；PM要知道"缓存失效"可能导致数据不一致</span></div></div>
+<div class="item" data-id="tech-026"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">微服务 vs 单体</span><span class="item-dot">·</span><span class="item-desc">单体(一个应用全包)→简单/初创期好；微服务(拆成多个小服务)→灵活但运维复杂；PM要根据产品阶段给技术建议</span></div></div>
+<div class="item" data-id="tech-026a"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">事件驱动架构 (Event-Driven)</span><span class="item-dot">·</span><span class="item-desc">服务之间不直接调用，而是通过"事件"（如"订单已支付""库存低于阈值"）来触发下游动作。Webhook是其对外接口，MQ是其内部通信管道，幂等性是保证不出错的保险丝。跨境场景经典链路：ERP发货→MQ广播→WMS扣库存→Webhook通知卖家</span></div></div>
+</div></div>
+
+<!-- 3.4 DevOps -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">3.4</span>
+  <span class="sub-title">DevOps 与部署</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="tech-030"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Git 版本控制</span><span class="item-dot">·</span><span class="item-desc">clone(克隆)/pull(拉取)/push(推送)/branch(分支)/merge(合并)——你已经在用了(GitHub+VS Code)</span></div></div>
+<div class="item" data-id="tech-031"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">CI/CD 流水线</span><span class="item-dot">·</span><span class="item-desc">持续集成/持续部署——代码提交后自动测试+构建+部署，减少人工操作和出错</span></div></div>
+<div class="item" data-id="tech-032"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Docker 容器化</span><span class="item-dot">·</span><span class="item-desc">把应用和所有依赖打包成"集装箱"，确保"在我机器上能跑"="在哪都能跑"</span></div></div>
+<div class="item" data-id="tech-033"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Kubernetes (K8s)</span><span class="item-dot">·</span><span class="item-desc">管理大量Docker容器的"指挥官"——自动扩缩容/负载均衡/故障恢复；PM知道有这个东西就行</span></div></div>
+<div class="item" data-id="tech-034"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">云服务基础</span><span class="item-dot">·</span><span class="item-desc">阿里云/腾讯云/AWS——不需要部署就用云；核心概念：ECS(虚拟机)/OSS(对象存储)/RDS(托管数据库)</span></div></div>
+</div></div>
+
+<!-- 3.5 Python -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">3.5</span>
+  <span class="sub-title">Python 专项（你已有的基础）</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="tech-040"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Python 基础语法</span><span class="item-dot">·</span><span class="item-desc">变量/数据类型/条件/循环/函数/类——你已经学过的基础课内容，保持手感</span></div></div>
+<div class="item" data-id="tech-041"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Pandas 数据处理</span><span class="item-dot">·</span><span class="item-desc">DataFrame操作：读取/筛选/聚合/合并/透视——这其实就是"代码版Excel"，你Excel强所以Pandas上手会快</span></div></div>
+<div class="item" data-id="tech-042"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">requests 调用 API</span><span class="item-dot">·</span><span class="item-desc">用Python发HTTP请求、接JSON响应——连接飞书/DeepSeek/Supabase的核心能力，你已经做了</span></div></div>
+<div class="item" data-id="tech-043"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">openpyxl 自动化</span><span class="item-dot">·</span><span class="item-desc">用Python操控Excel：读/写/公式/格式/图表——你在用的，对跨境供应链场景价值极高</span></div></div>
+<div class="item" data-id="tech-044"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Matplotlib 可视化</span><span class="item-dot">·</span><span class="item-desc">Python最基础的画图库；供应链数据的折线图/柱状图/热力图——直观呈现趋势</span></div></div>
+</div></div>
+
+</div></div>
+
+<!-- ======================== MODULE 4: BUSINESS ======================== -->
+<div class="module m4 open" id="mod4">
+<div class="module-header" onclick="toggleModule('mod4')">
+  <div class="module-icon">B</div>
+  <div class="module-title">模块四 · 跨境行业业务知识（你已深耕8年）</div>
+  <div class="module-badge">3 个子模块</div>
+  <div class="module-arrow">▼</div>
+</div>
+<div class="module-body">
+
+<!-- 4.1 电商运营 -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">4.1</span>
+  <span class="sub-title">跨境电商平台运营</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="biz-001"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">平台生态</span><span class="item-dot">·</span><span class="item-desc">Amazon(规则严格/流量大), Shopee/Lazada(东南亚), Temu(全托管), 独立站Shopify(品牌自主)——不同平台的AI应用需求不同</span></div></div>
+<div class="item" data-id="biz-002"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">PPC 广告投放</span><span class="item-dot">·</span><span class="item-desc">按点击付费广告，关键词出价/ACOS/广告组——AI优化的核心场景（智能出价/自动关键词）</span></div></div>
+<div class="item" data-id="biz-003"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Listing 优化</span><span class="item-dot">·</span><span class="item-desc">标题/五点/描述/A+内容/Search Term——AIGC文生文+文生图可直接改造这个环节</span></div></div>
+<div class="item" data-id="biz-004"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">Review & 售后管理</span><span class="item-dot">·</span><span class="item-desc">差评监测/自动回复模板/退货分析——AI客服+情感分析的应用场景</span></div></div>
+<div class="item" data-id="biz-005"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">选品方法论</span><span class="item-dot">·</span><span class="item-desc">竞品分析/趋势挖掘/利润计算——AI选品是跨境AI产品的大方向（Jungle Scout+AI）</span></div></div>
+</div></div>
+
+<!-- 4.2 供应链 -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">4.2</span>
+  <span class="sub-title">供应链计划（你的核心领域）</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="biz-010"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">需求预测</span><span class="item-dot">·</span><span class="item-desc">时间序列/季节性/促销影响——你已深耕，是AI预测模型的最佳落地场景</span></div></div>
+<div class="item" data-id="biz-011"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">ABC-XYZ 分类</span><span class="item-dot">·</span><span class="item-desc">ABC(按销售额) × XYZ(按需求波动) = 九宫格库存策略——你已经在用了</span></div></div>
+<div class="item" data-id="biz-012"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">补货模型</span><span class="item-dot">·</span><span class="item-desc">ROP(再订货点)/安全库存/EOQ(经济订货量)/提前期——参数调优可AI化</span></div></div>
+<div class="item" data-id="biz-013"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">S&OP 流程</span><span class="item-dot">·</span><span class="item-desc">销售与运营计划协同——五步流程：数据收集→需求计划→供应计划→预备会议→高层会议</span></div></div>
+<div class="item" data-id="biz-014"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">物流与仓储</span><span class="item-dot">·</span><span class="item-desc">FBA/WFS/海外仓/头程物流——海运60天/空运14天，这是你SCP项目的核心参数</span></div></div>
+</div></div>
+
+<!-- 4.3 AI应用全景 -->
+<div class="subsection open">
+<div class="sub-header" onclick="this.parentElement.classList.toggle('open')">
+  <span class="sub-num">4.3</span>
+  <span class="sub-title">跨境行业 AI 应用全景</span>
+  <span class="sub-arrow">▼</span>
+</div>
+<div class="sub-body">
+<div class="item" data-id="biz-020"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">AI 选品</span><span class="item-dot">·</span><span class="item-desc">基于市场数据+趋势+利润模型，自动推荐有潜力的SKU</span></div></div>
+<div class="item" data-id="biz-021"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">AI 广告优化</span><span class="item-dot">·</span><span class="item-desc">自动调整出价/关键词/预算分配，降低ACOS</span></div></div>
+<div class="item" data-id="biz-022"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">AI 多语言客服</span><span class="item-dot">·</span><span class="item-desc">自动翻译+意图识别+智能回复，覆盖英语/西语/日语等</span></div></div>
+<div class="item" data-id="biz-023"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">AI 内容生成</span><span class="item-dot">·</span><span class="item-desc">Listing文案/广告创意/A+内容/社交媒体帖子——文生文+文生图</span></div></div>
+<div class="item" data-id="biz-024"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">AI 需求预测与补货</span><span class="item-dot">·</span><span class="item-desc">你的SCP项目方向——用ML替代Excel手工预测，减少缺货和滞销</span></div></div>
+<div class="item" data-id="biz-025"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">AI 物流路由优化</span><span class="item-dot">·</span><span class="item-desc">头程/海外仓/尾程的成本和时间最优组合，You 可能不感兴趣但要知道存在</span></div></div>
+<div class="item" data-id="biz-026"><div class="check" onclick="toggleItem(this)"></div><div class="item-text"><span class="item-name">AI 合规与风控</span><span class="item-dot">·</span><span class="item-desc">专利侵权检测/敏感词扫描/税务VAT自动化</span></div></div>
+</div></div>
+
+</div></div>
+
+<div class="footer">
+  为 Lyon 定制的 AI 产品经理 知识体系 · 点击左侧方框标记学习进度（浏览器本地存储）· 2026-06-06
+</div>
+
+</div>
+
+<script>
+// Toggle module
+function toggleModule(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+// Toggle knowledge item checkbox
+function toggleItem(checkEl) {
+  var item = checkEl.parentElement;
+  item.classList.toggle('checked');
+  saveProgress();
+  updateProgress();
+}
+
+// Save to localStorage
+function saveProgress() {
+  var ids = [];
+  document.querySelectorAll('.item.checked').forEach(function(el) {
+    ids.push(el.getAttribute('data-id'));
+  });
+  localStorage.setItem('ai-pm-knowledge-progress', JSON.stringify(ids));
+}
+
+// Load from localStorage
+function loadProgress() {
+  var saved = localStorage.getItem('ai-pm-knowledge-progress');
+  if (!saved) return;
+  var ids = JSON.parse(saved);
+  ids.forEach(function(id) {
+    var el = document.querySelector('.item[data-id="' + id + '"]');
+    if (el) el.classList.add('checked');
+  });
+}
+
+// Reset
+function resetAll() {
+  if (confirm('确定要重置所有学习进度吗？此操作不可撤销。')) {
+    localStorage.removeItem('ai-pm-knowledge-progress');
+    document.querySelectorAll('.item.checked').forEach(function(el) {
+      el.classList.remove('checked');
+    });
+    updateProgress();
+  }
+}
+
+// Update progress bar and stats
+function updateProgress() {
+  var total = document.querySelectorAll('.item').length;
+  var checked = document.querySelectorAll('.item.checked').length;
+  var pct = total > 0 ? Math.round(checked / total * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('totalCount').textContent = total + ' 个知识点';
+
+  // Per-module counts
+  ['1','2','3','4'].forEach(function(m) {
+    var modTotal = document.querySelectorAll('#mod' + m + ' .item').length;
+    var modChecked = document.querySelectorAll('#mod' + m + ' .item.checked').length;
+    document.getElementById('cnt' + m).textContent = modChecked + '/' + modTotal;
+  });
+}
+
+// Init
+loadProgress();
+updateProgress();
+</script>
+</body>
+</html>
